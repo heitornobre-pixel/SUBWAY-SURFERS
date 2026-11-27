@@ -1,0 +1,359 @@
+/* Variáveis de cores para o tema escuro futurista neon (padrão) */
+:root {
+  --cor-fundo: #090b16;
+  --cor-painel: #12162b;
+  --cor-borda: #00f0ff;
+  --cor-texto: #f4f7ff;
+  --cor-texto-suave: #a6b2d8;
+  --cor-pista: #0f1324;
+  --cor-faixa: rgba(0, 240, 255, 0.35);
+  --cor-destaque: #ff007f;
+  --cor-sucesso: #00e676;
+  --cor-erro: #ff3d57;
+  --sombra-neon: 0 0 12px rgba(0, 240, 255, 0.45);
+}
+
+/* Tema claro para boa leitura em salas bem iluminadas */
+body.tema-claro {
+  --cor-fundo: #eef3fb;
+  --cor-painel: #ffffff;
+  --cor-borda: #0066cc;
+  --cor-texto: #111827;
+  --cor-texto-suave: #4b5563;
+  --cor-pista: #dbe6f7;
+  --cor-faixa: rgba(0, 102, 204, 0.35);
+  --cor-destaque: #d90467;
+  --cor-sucesso: #0d9448;
+  --cor-erro: #d32f2f;
+  --sombra-neon: 0 4px 12px rgba(0, 102, 204, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 8px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.container-jogo {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--cor-painel);
+  border: 2px solid var(--cor-borda);
+  border-radius: 16px;
+  box-shadow: var(--sombra-neon);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Cabeçalho */
+.painel-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.info-bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(128, 128, 128, 0.1);
+  padding: 6px 10px;
+  border-radius: 10px;
+  min-width: 72px;
+}
+
+.rotulo {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+}
+
+.botao-tema {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid var(--cor-borda);
+  background: transparent;
+  color: var(--cor-texto);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Painel do desafio lógico */
+.painel-desafio {
+  text-align: center;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--cor-borda);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.instrucao-curta {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--cor-texto-suave);
+}
+
+.fila-sequencia {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.item-sequencia {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px dashed var(--cor-borda);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+/* Área da pista de corrida */
+.area-pista {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  background-color: var(--cor-pista);
+  border-radius: 12px;
+  border: 2px solid var(--cor-borda);
+  overflow: hidden;
+  user-select: none;
+}
+
+.faixa-divisoria {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-image: linear-gradient(to bottom, var(--cor-faixa) 50%, transparent 50%);
+  background-size: 2px 24px;
+}
+
+.camada-obstaculos {
+  position: absolute;
+  inset: 0;
+}
+
+/* Jogador */
+.jogador {
+  position: absolute;
+  bottom: 18px;
+  width: 33.33%;
+  height: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: left 0.16s ease-out;
+  z-index: 5;
+}
+
+.corpo-jogador {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--cor-destaque);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 14px var(--cor-destaque);
+}
+
+/* Moedas-armadilha e Portões Lógicos */
+.entidade-pista {
+  position: absolute;
+  width: 33.33%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+}
+
+.moeda-armadilha {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffe600, #ff8800);
+  border: 2px solid #ffffff;
+  color: #2b1400;
+  font-weight: 900;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 12px rgba(255, 200, 0, 0.8);
+}
+
+.portao-logico {
+  width: 84%;
+  height: 52px;
+  border-radius: 10px;
+  background-color: var(--cor-painel);
+  border: 3px solid var(--cor-borda);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--sombra-neon);
+}
+
+/* Formas geométricas usadas na sequência e nos portões */
+.forma {
+  display: inline-block;
+}
+
+.forma-circulo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.forma-quadrado {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+}
+
+.forma-triangulo {
+  width: 0;
+  height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-bottom: 24px solid currentColor;
+  background-color: transparent !important;
+}
+
+.cor-ciano {
+  background-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.cor-rosa {
+  background-color: #ff2a85;
+  color: #ff2a85;
+}
+
+.cor-verde {
+  background-color: #00e676;
+  color: #00e676;
+}
+
+/* Aviso de acerto ou erro durante a partida */
+.aviso-feedback {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  z-index: 8;
+  color: #ffffff;
+}
+
+.aviso-feedback.acerto {
+  background-color: var(--cor-sucesso);
+}
+
+.aviso-feedback.erro {
+  background-color: var(--cor-erro);
+}
+
+/* Telas de início e fim */
+.tela-sobreposta {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(9, 11, 22, 0.92);
+  color: #f4f7ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  gap: 14px;
+  z-index: 10;
+}
+
+body.tema-claro .tela-sobreposta {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #111827;
+}
+
+.dica-controles {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.botao-principal {
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Controles inferiores (mínimo 44px de altura) */
+.controles-baixo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.botao-controle {
+  min-height: 52px;
+  border-radius: 12px;
+  border: 2px solid var(--cor-borda);
+  background-color: rgba(0, 240, 255, 0.12);
+  color: var(--cor-texto);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.botao-controle:active,
+.botao-principal:active,
+.botao-tema:active {
+  transform: scale(0.97);
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Respeita a preferência do aparelho por menos animação */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .jogador {
+    transition: none !important;
+  }
+}

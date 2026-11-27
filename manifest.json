@@ -1,0 +1,16 @@
+{
+  "slug": "subway-educativo",
+  "title": "Subway Educativo",
+  "author": "Heitor",
+  "authorClass": "9º ano C",
+  "discipline": "Pensamento Lógico",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["logica", "padroes", "sequencias", "corrida", "neon"],
+  "description": "Jogo de corrida futurista em pistas neon onde você desvia de moedas-armadilha e atravessa o portão que completa a sequência lógica de formas e cores.",
+  "instructions": "Use as setas do teclado (esquerda e direita) ou toque nos botões da tela para trocar de pista. Desvie das moedas douradas e entre no portão que completa o padrão mostrado no topo.",
+  "duration": "2-4 min",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "createdAt": "2026-11-27"
+}
