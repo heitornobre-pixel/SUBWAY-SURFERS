@@ -1,4 +1,3 @@
-/* Variáveis de cores para o tema escuro futurista neon (padrão) */
 :root {
   --cor-fundo: #090b16;
   --cor-painel: #12162b;
@@ -13,7 +12,6 @@
   --sombra-neon: 0 0 12px rgba(0, 240, 255, 0.45);
 }
 
-/* Tema claro para boa leitura em salas bem iluminadas */
 body.tema-claro {
   --cor-fundo: #eef3fb;
   --cor-painel: #ffffff;
@@ -59,7 +57,6 @@ body {
   gap: 10px;
 }
 
-/* Cabeçalho */
 .painel-topo {
   display: flex;
   justify-content: space-between;
@@ -96,7 +93,6 @@ body {
   cursor: pointer;
 }
 
-/* Painel do desafio lógico */
 .painel-desafio {
   text-align: center;
   padding: 8px;
@@ -131,7 +127,6 @@ body {
   font-size: 1.2rem;
 }
 
-/* Área da pista de corrida */
 .area-pista {
   position: relative;
   width: 100%;
@@ -150,17 +145,19 @@ body {
   width: 2px;
   background-image: linear-gradient(to bottom, var(--cor-faixa) 50%, transparent 50%);
   background-size: 2px 24px;
+  pointer-events: none;
 }
 
 .camada-obstaculos {
   position: absolute;
   inset: 0;
+  pointer-events: none;
 }
 
-/* Jogador */
 .jogador {
   position: absolute;
   bottom: 18px;
+  left: 33.33%;
   width: 33.33%;
   height: 46px;
   display: flex;
@@ -168,6 +165,7 @@ body {
   align-items: center;
   transition: left 0.16s ease-out;
   z-index: 5;
+  pointer-events: none;
 }
 
 .corpo-jogador {
@@ -179,7 +177,6 @@ body {
   box-shadow: 0 0 14px var(--cor-destaque);
 }
 
-/* Moedas-armadilha e Portões Lógicos */
 .entidade-pista {
   position: absolute;
   width: 33.33%;
@@ -216,7 +213,6 @@ body {
   box-shadow: var(--sombra-neon);
 }
 
-/* Formas geométricas usadas na sequência e nos portões */
 .forma {
   display: inline-block;
 }
@@ -257,7 +253,6 @@ body {
   color: #00e676;
 }
 
-/* Aviso de acerto ou erro durante a partida */
 .aviso-feedback {
   position: absolute;
   top: 10px;
@@ -270,6 +265,7 @@ body {
   text-align: center;
   z-index: 8;
   color: #ffffff;
+  pointer-events: none;
 }
 
 .aviso-feedback.acerto {
@@ -280,11 +276,10 @@ body {
   background-color: var(--cor-erro);
 }
 
-/* Telas de início e fim */
 .tela-sobreposta {
   position: absolute;
   inset: 0;
-  background-color: rgba(9, 11, 22, 0.92);
+  background-color: rgba(9, 11, 22, 0.94);
   color: #f4f7ff;
   display: flex;
   flex-direction: column;
@@ -293,11 +288,11 @@ body {
   text-align: center;
   padding: 20px;
   gap: 14px;
-  z-index: 10;
+  z-index: 20;
 }
 
 body.tema-claro .tela-sobreposta {
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(255, 255, 255, 0.95);
   color: #111827;
 }
 
@@ -308,17 +303,18 @@ body.tema-claro .tela-sobreposta {
 
 .botao-principal {
   min-height: 48px;
-  padding: 12px 24px;
+  padding: 12px 28px;
   border-radius: 12px;
   border: none;
   background-color: var(--cor-destaque);
   color: #ffffff;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 800;
   cursor: pointer;
+  position: relative;
+  z-index: 25;
 }
 
-/* Controles inferiores (mínimo 44px de altura) */
 .controles-baixo {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -346,14 +342,9 @@ body.tema-claro .tela-sobreposta {
   display: none !important;
 }
 
-/* Respeita a preferência do aparelho por menos animação */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
     animation: none !important;
-  }
-
-  .jogador {
-    transition: none !important;
   }
 }

@@ -30,9 +30,7 @@
     <!-- Painel do desafio lógico atual -->
     <section class="painel-desafio" aria-live="polite">
       <p class="instrucao-curta">Complete a sequência e desvie das moedas!</p>
-      <div class="fila-sequencia" id="filaSequencia">
-        <!-- As figuras da sequência aparecem aqui pelo JavaScript -->
-      </div>
+      <div class="fila-sequencia" id="filaSequencia"></div>
     </section>
 
     <!-- Área principal da corrida com 3 pistas -->
@@ -43,7 +41,7 @@
       <!-- Camada onde moedas e portões se movem -->
       <div class="camada-obstaculos" id="camadaObstaculos"></div>
 
-      <!-- Jogador (nave/corredor neon) -->
+      <!-- Jogador -->
       <div class="jogador" id="jogador" role="img" aria-label="Seu corredor na pista">
         <div class="corpo-jogador"></div>
       </div>
@@ -51,7 +49,7 @@
       <!-- Mensagem rápida de acerto ou erro -->
       <div class="aviso-feedback oculto" id="avisoFeedback" role="status"></div>
 
-      <!-- Tela inicial e tela final sobrepostas -->
+      <!-- Tela inicial -->
       <div class="tela-sobreposta" id="telaInicial">
         <h1>Subway Educativo</h1>
         <p>Mude de pista para <strong>desviar das moedas</strong> e atravessar o <strong>portão que completa o padrão</strong>!</p>
@@ -59,6 +57,7 @@
         <button type="button" id="botaoIniciar" class="botao-principal">Começar Corrida</button>
       </div>
 
+      <!-- Tela final -->
       <div class="tela-sobreposta oculto" id="telaFinal">
         <h2 id="tituloFinal">Fim de Jogo!</h2>
         <p id="resumoFinal"></p>
